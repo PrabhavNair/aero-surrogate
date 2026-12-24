@@ -1,12 +1,4 @@
-"""Generate the neural network's training dataset.
-
-The idea from task 1: instead of needing thousands of real hand-designed
-airfoils, we pick random combinations of the 3 NACA parameters (m, p, t),
-generate a valid shape from each instantly, and ask XFoil for real
-lift/drag numbers at a range of angles of attack. Do that enough times
-and we have a dataset relating "shape + angle" to "real aerodynamic
-result" - exactly what the neural network needs to learn from.
-"""
+"""Build training data: random NACA 4-digit shapes run through XFoil."""
 
 import csv
 import tempfile
@@ -18,24 +10,18 @@ import numpy as np
 from naca import naca_4digit
 from xfoil_runner import run_xfoil, shape_to_dat_file
 
-# --- Parameter ranges we sample shapes from -------------------------------
-# These aren't arbitrary - they're chosen to stay within what the NACA
-# 4-digit formula and XFoil's model both handle sensibly:
-M_RANGE = (0.0, 0.06)   # max camber: 0% (symmetric) to 6% (strongly cambered)
-P_RANGE = (0.2, 0.6)    # camber location: 20%-60% of the chord
-T_RANGE = (0.06, 0.18)  # thickness: 6% (thin/racy) to 18% (thick)
+# Sampling ranges that both the NACA formula and XFoil handle well.
+M_RANGE = (0.0, 0.06)   # max camber
+P_RANGE = (0.2, 0.6)    # camber location
+T_RANGE = (0.06, 0.18)  # thickness
 
-# Angles of attack to sweep for every shape. Kept within the range where
-# XFoil's viscous model is actually trustworthy (see task 3 notes) -
-# genuinely non-convergent or deep-stall points still get dropped
-# automatically by run_xfoil's convergence check either way.
-ALPHAS = list(range(-6, 15, 2))  # -6, -4, ..., 14
+# Limited to angles where XFoil's viscous model is trustworthy.
+ALPHAS = list(range(-6, 15, 2))
 
-REYNOLDS = 200_000  # fixed for now - see note at the bottom of this file
+REYNOLDS = 200_000  # fixed for v1; revisit once the physical tunnel's Re range is known
 
 
 def sample_shape_params(rng: np.random.Generator):
-    """Pick one random (m, p, t) combination from the ranges above."""
     m = rng.uniform(*M_RANGE)
     p = rng.uniform(*P_RANGE)
     t = rng.uniform(*T_RANGE)
@@ -104,14 +90,6 @@ def generate_dataset(n_shapes: int, out_path: Path, seed: int = 0):
 
 
 if __name__ == "__main__":
-    # This is the exact call that produced dataset_train.csv. Rerunning it
-    # overwrites that file (takes ~5-6 min and needs XFoil installed).
+    # Produced dataset_train.csv. Rerunning overwrites it (~5-6 min, needs XFoil).
     HERE = Path(__file__).resolve().parent
     generate_dataset(n_shapes=400, out_path=HERE / "dataset_train.csv", seed=42)
-
-# Note on Reynolds number: it's fixed at 200,000 for this first version to
-# keep things simple. In reality your physical wind tunnel's Reynolds
-# number depends on airspeed and model size, and will vary between runs -
-# so this is a real simplification to revisit once the physical tunnel
-# exists and we know what Re range it actually operates in. For now the
-# model only has to predict "at this one representative test speed."

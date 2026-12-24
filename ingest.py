@@ -1,17 +1,11 @@
-"""Ingestion pipeline: reads files from configured folders, chunks them,
-embeds the chunks (locally, via the vector store's embedding function),
-and upserts them into the Chroma collection.
+"""Load, chunk and embed files into the Chroma collection.
 
 Usage:
-    python ingest.py                      # ingest config.DATA_DIRS
-    python ingest.py path/to/other/folder  # also ingest an extra folder
-    python ingest.py --reset               # wipe the collection first
+    python ingest.py                # ingest config.DATA_DIRS
+    python ingest.py other/folder   # also ingest another folder
+    python ingest.py --reset        # wipe the collection first
 
-Point this at new folders later (other projects' output dirs) by either
-adding to config.DATA_DIRS or passing them as extra command-line args.
-Re-running is safe/idempotent: chunk IDs are derived from file path, so
-re-ingesting the same file overwrites its old chunks instead of
-duplicating them.
+Safe to re-run: chunk IDs come from file paths, so chunks are overwritten.
 """
 
 import sys
@@ -64,8 +58,7 @@ def ingest_folder(root: Path, collection):
             metadata["source_dir"] = str(root)
             ids.append(chunk_id)
             texts.append(chunk["text"])
-            # Loaders may embed a different (denser) text than what's
-            # stored/returned; default to the stored text if not given.
+            # Loaders may supply a denser text to embed than the one stored.
             embed_texts.append(chunk.get("embed_text", chunk["text"]))
             metadatas.append(metadata)
 

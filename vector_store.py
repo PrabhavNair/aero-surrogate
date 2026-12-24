@@ -1,8 +1,4 @@
-"""Thin wrapper around the local Chroma vector store.
-
-Kept separate from ingest.py and tools.py so both can share one
-connection/collection setup without duplicating config.
-"""
+"""Chroma setup shared by ingest.py and tools.py."""
 
 import chromadb
 from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
@@ -15,9 +11,7 @@ _embedding_fn = None
 
 
 def get_embedding_function():
-    """Return the shared local embedding function, so callers (ingest.py)
-    can embed arbitrary text directly instead of going through a
-    collection's automatic document embedding."""
+    """Shared local embedding function, so ingest.py can embed text directly."""
     global _embedding_fn
     if _embedding_fn is None:
         _embedding_fn = SentenceTransformerEmbeddingFunction(
@@ -34,11 +28,7 @@ def get_client():
 
 
 def get_collection():
-    """Return the shared Chroma collection, creating it on first use.
-
-    Uses a local sentence-transformers embedding function, so embedding
-    happens on-device with no network calls once the model is cached.
-    """
+    """Return the shared collection, creating it if needed."""
     global _collection
     if _collection is None:
         _collection = get_client().get_or_create_collection(
@@ -50,7 +40,7 @@ def get_collection():
 
 
 def reset_collection():
-    """Delete and recreate the collection (used by `ingest.py --reset`)."""
+    """Delete and recreate the collection."""
     global _collection
     client = get_client()
     try:

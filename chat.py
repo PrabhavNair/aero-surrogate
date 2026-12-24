@@ -1,4 +1,4 @@
-"""Simple command-line chat loop for the aero-agent RAG assistant."""
+"""Command-line chat loop."""
 
 import agent
 

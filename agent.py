@@ -1,8 +1,4 @@
-"""Agent loop: sends the conversation + tool definitions to Groq (an
-OpenAI-compatible chat-completions API), executes any tool calls it
-requests, feeds results back, and repeats until the model gives a final
-text answer or the per-question tool-call budget is exhausted.
-"""
+"""Agent loop: call Groq, run any tool calls, repeat until a final answer."""
 
 import inspect
 import json
@@ -84,11 +80,7 @@ def get_client():
 
 
 def _to_groq_tool_schema(schema: dict) -> dict:
-    """Convert one of tools.py's Anthropic-style tool schemas
-    (name/description/input_schema) into the OpenAI/Groq function-calling
-    format (type/function.{name,description,parameters}). tools.py itself
-    stays untouched - this is the only place the schema shape is adapted.
-    """
+    """Convert a tools.py (Anthropic-style) schema to the OpenAI/Groq format."""
     return {
         "type": "function",
         "function": {
@@ -134,9 +126,7 @@ def _execute_tool(name: str, tool_input: dict):
     fn = tools.TOOL_FUNCTIONS.get(name)
     if fn is None:
         return {"ok": False, "error": f"Unknown tool '{name}'."}
-    # Some Groq models emit a spurious {"": ""} argument for zero-parameter
-    # tools instead of {}. Drop any key the function doesn't actually
-    # accept rather than letting it blow up as an unexpected kwarg.
+    # Some Groq models send {"": ""} to zero-argument tools, so drop unknown keys.
     valid_params = set(inspect.signature(fn).parameters)
     tool_input = {k: v for k, v in tool_input.items() if k in valid_params}
     try:
@@ -146,11 +136,9 @@ def _execute_tool(name: str, tool_input: dict):
 
 
 def run_agent(user_message: str, history: list) -> tuple[str, list]:
-    """Run one user turn through the agent loop.
+    """Run one user turn. Returns (answer, updated_history).
 
-    `history` is the prior list of OpenAI-style message dicts (without the
-    new user message); empty on the first turn, in which case the system
-    prompt is seeded in. Returns (final_answer_text, updated_history).
+    An empty history gets the system prompt added.
     """
     client = get_client()
     if history:
@@ -173,25 +161,15 @@ def run_agent(user_message: str, history: list) -> tuple[str, list]:
             create_kwargs["tools"] = TOOL_SCHEMAS
             create_kwargs["tool_choice"] = "auto"
         else:
-            # Budget exhausted: still declare the tools, but explicitly
-            # forbid using them via tool_choice="none". Omitting `tools`
-            # entirely (as before) leaves room for a model to attempt a
-            # tool call anyway without seeing a definition for it - Groq
-            # then rejects that as a 400 ("tool_choice is none, but model
-            # called a tool"), which used to crash the whole run with no
-            # fallback answer. Being explicit here is more robust than
-            # hoping a small model infers "no tools key" means "don't try."
+            # Out of budget. Keep the tools declared: without them Groq can
+            # return a 400 if the model still tries to call one.
             create_kwargs["tools"] = TOOL_SCHEMAS
             create_kwargs["tool_choice"] = "none"
 
         try:
             response = client.chat.completions.create(**create_kwargs)
         except Exception as e:
-            # Belt-and-suspenders: even with tool_choice="none" explicitly
-            # set, a small/quirky model can still misbehave in ways that
-            # make Groq reject the request. Never let that take down the
-            # whole run with an unhandled traceback - fall back to
-            # whatever's been gathered from tool calls so far.
+            # The model can still misbehave; return an error instead of crashing.
             return (
                 f"[Agent error after {tool_calls_used} tool call(s): "
                 f"{type(e).__name__}: {e}] Unable to get a final answer "

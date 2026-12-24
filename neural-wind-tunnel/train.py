@@ -1,12 +1,4 @@
-"""Train the surrogate model on dataset_train.csv.
-
-Loads the XFoil-generated dataset, normalizes it, splits off a held-out
-validation set (rows the model never trains on, used only to check it's
-actually learning general patterns rather than memorizing), then runs
-the gradient descent loop described conceptually before this file: for
-each batch, predict, measure how wrong with MSE loss, nudge every weight
-a small step toward less-wrong, repeat.
-"""
+"""Train the surrogate model on dataset_train.csv."""
 
 import csv
 import json
@@ -22,8 +14,7 @@ import torch.nn as nn
 
 from model import INPUT_FEATURES, OUTPUT_TARGETS, SurrogateModel
 
-# Paths relative to this file, so it works no matter which folder you run
-# it from (e.g. VS Code's terminal opened at a parent folder).
+# Relative to this file, so it runs from any folder.
 HERE = Path(__file__).resolve().parent
 DATASET_PATH = HERE / "dataset_train.csv"
 MODEL_OUT_PATH = HERE / "surrogate_model.pt"
@@ -46,8 +37,7 @@ def load_dataset(path: Path):
 
 
 def normalize(X, y):
-    """Rescale every column to roughly mean 0, std 1. Returns the
-    normalized arrays plus the stats needed to undo this later."""
+    """Scale columns to mean 0, std 1. Also returns the stats to undo it."""
     x_mean, x_std = X.mean(axis=0), X.std(axis=0)
     y_mean, y_std = y.mean(axis=0), y.std(axis=0)
     X_norm = (X - x_mean) / x_std
@@ -69,7 +59,7 @@ def train():
     with open(NORM_STATS_PATH, "w") as f:
         json.dump(stats, f, indent=2)
 
-    # Shuffle, then split off a validation set the model never trains on.
+    # Shuffle first; validation rows are never trained on.
     rng = np.random.default_rng(SEED)
     idx = rng.permutation(len(X))
     n_val = int(len(X) * VAL_FRACTION)
@@ -99,9 +89,9 @@ def train():
             prediction = model(X_batch)
             loss = loss_fn(prediction, y_batch)
 
-            optimizer.zero_grad()  # clear old gradients from the last batch
-            loss.backward()  # compute how much each weight contributed to the error
-            optimizer.step()  # nudge every weight a small step to reduce it
+            optimizer.zero_grad()  # gradients accumulate otherwise
+            loss.backward()
+            optimizer.step()
 
             epoch_loss += loss.item() * len(batch_idx)
 

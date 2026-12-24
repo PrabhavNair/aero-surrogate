@@ -1,27 +1,11 @@
-"""tunnel_serial.py — ESP32 ↔ Python serial interface for the wind tunnel.
+"""Serial interface to the wind tunnel's ESP32 (fan_controller.ino).
 
-The ESP32 (running mist_controller.ino) speaks plain-text commands over USB
-at 115200 baud.  This module lets agent tools and manual scripts:
-
-    * send commands  (on / off / fan <n> / status)
-    * read the live status line the firmware emits
-    * run a complete timed test and save the result to logs/tunnel_runs.jsonl
-
-Quick manual test (from the aero-agent directory):
+Manual test:
     python tunnel_serial.py --port COM3 status
-    python tunnel_serial.py --port COM3 on
     python tunnel_serial.py --port COM3 run --alpha 4 --naca 2412 --seconds 10
 
-Design note
------------
-ESP32 dev boards reset every time the serial port is opened (the DTR line
-pulls EN low through a capacitor).  Opening/closing for each command would
-reset the board between every call, losing any state set by the previous
-command.  TunnelSession keeps the port open for the life of the object so
-the board resets only once (on __enter__) and all subsequent commands run
-without a reset.  The module-level send_command / get_status / run_tunnel_test
-helpers open their own TunnelSession internally so they still work as
-one-liners, each paying exactly one reset per call.
+ESP32 boards reset whenever the port is opened, losing state, so use one
+TunnelSession to send several commands.
 """
 
 from __future__ import annotations
@@ -35,7 +19,6 @@ from pathlib import Path
 
 import serial  # pip install pyserial
 
-# ── defaults ──────────────────────────────────────────────────────────────────
 DEFAULT_PORT    = "COM3"
 DEFAULT_BAUD    = 115200
 DEFAULT_TIMEOUT = 2.0          # seconds to wait for a single readline
@@ -43,23 +26,8 @@ BOOT_TIMEOUT    = 4.0          # seconds to wait for "ready" after reset
 RUNS_LOG        = Path(__file__).parent / "logs" / "tunnel_runs.jsonl"
 
 
-# ── TunnelSession: persistent connection ─────────────────────────────────────
-
 class TunnelSession:
-    """Open the ESP32 serial port once and send multiple commands without
-    triggering extra resets.
-
-    Usage::
-
-        with TunnelSession("COM3") as ts:
-            ts.send("fan 200")
-            ts.send("on")
-            time.sleep(10)
-            ts.send("off")
-            print(ts.status())
-
-    Or as a one-shot convenience via the module-level helpers.
-    """
+    """Holds the port open so the board only resets once."""
 
     def __init__(self, port: str = DEFAULT_PORT, baud: int = DEFAULT_BAUD):
         self.port = port
@@ -68,8 +36,7 @@ class TunnelSession:
 
     def __enter__(self) -> "TunnelSession":
         self._ser = serial.Serial(self.port, self.baud, timeout=DEFAULT_TIMEOUT)
-        # Drain the boot log that the reset-on-connect triggers.
-        # Wait up to BOOT_TIMEOUT for "Mist controller ready".
+        # Opening the port resets the board; wait for it to finish booting.
         boot_deadline = time.monotonic() + BOOT_TIMEOUT
         while time.monotonic() < boot_deadline:
             raw = self._ser.readline()
@@ -87,10 +54,7 @@ class TunnelSession:
         self._ser = None
 
     def send(self, cmd: str) -> list[str]:
-        """Send one command; collect response lines until the port goes quiet.
-
-        No reset happens here — the board already booted in __enter__.
-        """
+        """Send a command and collect reply lines until the port goes quiet."""
         if self._ser is None or not self._ser.is_open:
             raise RuntimeError("TunnelSession is not open — use as a context manager.")
         self._ser.write((cmd.strip() + "\n").encode())
@@ -109,18 +73,12 @@ class TunnelSession:
         return lines
 
     def status(self) -> dict:
-        """Ask the firmware for its state and return a parsed dict."""
+        """Return the parsed firmware status."""
         return _parse_status(self.send("status"))
 
 
-# ── low-level helpers (one-shot, pay one reset each) ─────────────────────────
-
 def send_command(cmd: str, port: str = DEFAULT_PORT) -> list[str]:
-    """Open the port, boot-drain, send one command, close.  Returns response lines.
-
-    Each call resets the ESP32 once (unavoidable on dev boards).  Use
-    TunnelSession directly when you need to send several commands in a row.
-    """
+    """Send one command on a new connection (resets the board)."""
     with TunnelSession(port) as ts:
         return ts.send(cmd)
 
@@ -142,16 +100,9 @@ def _parse_status(lines: list[str]) -> dict:
 
 
 def get_status(port: str = DEFAULT_PORT) -> dict:
-    """One-shot status check (resets the board once).
-
-    Returns a dict like::
-
-        {"mist": "off", "fan_speed": 140, "seconds_on": None, "raw": "..."}
-    """
+    """Read status on a new connection (resets the board)."""
     return _parse_status(send_command("status", port))
 
-
-# ── high-level test runner ────────────────────────────────────────────────────
 
 def run_tunnel_test(
     *,
@@ -165,22 +116,11 @@ def run_tunnel_test(
     port: str = DEFAULT_PORT,
     notes: str = "",
 ) -> dict:
-    """Run one timed mist test and record the result.
+    """Run one timed mist test and log it.
 
-    Opens the serial port ONCE for the entire test sequence (status check,
-    fan set, on, wait, off, status check) so the board never resets mid-run.
-
-    Parameters
-    ----------
-    naca        NACA 4-digit code, e.g. '2412'.  Use this OR m/p/t.
-    m, p, t     Airfoil shape parameters (fractions of chord).
-    alpha       Angle of attack in degrees (metadata only).
-    fan_speed   PWM duty cycle 0-255 sent to the ESP32 before the test.
-    mist_seconds  How long to run the mist (firmware safety timeout is 120 s).
-    port        Serial port the ESP32 is on.
-    notes       Free-text field stored in the run record.
+    Give naca or all of m, p, t. alpha is only recorded, not set.
+    The firmware cuts mist off after 120 s.
     """
-    # --- resolve shape --------------------------------------------------------
     shape_meta: dict = {}
     if naca:
         digits = str(naca).upper().replace("NACA", "").strip()
@@ -200,7 +140,7 @@ def run_tunnel_test(
             "error": "Provide either `naca` (e.g. '2412') or all three of m, p, t.",
         }
 
-    # --- run everything inside one open session (one reset) -------------------
+    # One session, so the board can't reset mid-run.
     try:
         with TunnelSession(port) as ts:
             status_before = ts.status()
@@ -225,7 +165,6 @@ def run_tunnel_test(
     except serial.SerialException as e:
         return {"ok": False, "error": f"Cannot open {port}: {e}. Is the ESP32 connected?"}
 
-    # --- record ---------------------------------------------------------------
     run_id = datetime.now(timezone.utc).strftime("run_%Y%m%dT%H%M%SZ")
     record = {
         "run_id":        run_id,
@@ -250,10 +189,8 @@ def run_tunnel_test(
     return record
 
 
-# ── log reader ────────────────────────────────────────────────────────────────
-
 def read_tunnel_runs(n: int = 20) -> list[dict]:
-    """Return the last ``n`` records from logs/tunnel_runs.jsonl (newest first)."""
+    """Return the last n logged runs, newest first."""
     if not RUNS_LOG.exists():
         return []
     lines = RUNS_LOG.read_text(encoding="utf-8").splitlines()
@@ -267,8 +204,6 @@ def read_tunnel_runs(n: int = 20) -> list[dict]:
                 pass
     return list(reversed(records))[:n]
 
-
-# ── CLI entry point ───────────────────────────────────────────────────────────
 
 def _cli():
     import argparse

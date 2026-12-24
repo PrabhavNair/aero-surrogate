@@ -1,10 +1,7 @@
-"""File-type loaders used by ingest.py.
+"""File loaders for ingest.py.
 
-Each loader takes a Path and returns a list of chunk dicts:
-    {"text": str, "metadata": dict}
-
-To support a new file type later, write a `load_<ext>(path)` function
-with this signature and register it in LOADER_REGISTRY at the bottom.
+Each returns a list of {"text", "metadata"} dicts, optionally with "embed_text".
+To add a file type, register a loader in LOADER_REGISTRY.
 """
 
 import csv
@@ -16,22 +13,14 @@ import numpy as np
 import config
 
 
-# --- Airfoil coordinate files (.dat, UIUC/Lednicer format) -----------------
-
-
 def _parse_lednicer_dat(text: str):
-    """Parse a Lednicer-format airfoil .dat file into title, upper, lower.
+    """Parse an airfoil .dat file into (title, upper, lower).
 
-    Format: title line, point-count line, blank, upper-surface points
-    (LE->TE), blank, lower-surface points (LE->TE).
-    Falls back to a single-loop (Selig-format) parse if there is only
-    one coordinate block.
+    Also handles single-loop Selig files.
     """
     lines = [ln.strip() for ln in text.splitlines()]
     title = lines[0].strip() if lines else "Unknown airfoil"
 
-    # Everything after the title + counts line, split into blocks on
-    # blank lines.
     body = lines[2:] if len(lines) > 2 else []
     blocks, current = [], []
     for ln in body:
@@ -61,8 +50,7 @@ def _parse_lednicer_dat(text: str):
         upper = parse_pairs(blocks[0])
         lower = parse_pairs(blocks[1])
     elif len(blocks) == 1:
-        # Selig format: one loop from TE around the LE and back to TE.
-        # Split at the minimum-x point (leading edge).
+        # Selig format: one loop, so split at the leading edge (minimum x).
         pairs = parse_pairs(blocks[0])
         if not pairs:
             upper, lower = [], []
@@ -77,7 +65,7 @@ def _parse_lednicer_dat(text: str):
 
 
 def _airfoil_stats(upper, lower):
-    """Compute max thickness/camber (% chord) via interpolation."""
+    """Max thickness and camber, as % of chord."""
     if len(upper) < 2 or len(lower) < 2:
         return None
 
@@ -113,11 +101,8 @@ def load_dat(path: Path):
     title, upper, lower = _parse_lednicer_dat(text)
     stats = _airfoil_stats(upper, lower)
 
-    # The .dat file's internal title line is often terse (e.g. "HQ 2.0/10
-    # AIRFOIL"). The descriptive words that make queries like "sailplane"
-    # or "general aviation" match live in the filename instead (e.g.
-    # "Quabeck HQ RC sailplane airfoil.dat"), so fold both into the
-    # embedded summary rather than relying on the internal title alone.
+    # Words like "sailplane" are often only in the filename, not the title,
+    # so put both in the summary.
     filename_desc = path.stem
     summary_lines = [
         f"{filename_desc} ({title}) airfoil coordinate data.",
@@ -152,16 +137,9 @@ def load_dat(path: Path):
     if stats:
         metadata.update(stats)
 
-    # Embed only the plain-language summary. The raw coordinate block is
-    # near-identical boilerplate across every airfoil file (same "0.xxxxxx
-    # 0.xxxxxx" number formatting), so including it in what gets embedded
-    # drowns out the semantic content that makes files distinguishable.
-    # It's still stored/returned in full via "text" for display and for
-    # tools that need the actual numbers.
+    # Embed only the summary: coordinate blocks look alike across files and
+    # drown out what tells them apart.
     return [{"text": chunk_text, "embed_text": summary, "metadata": metadata}]
-
-
-# --- Plain text / Markdown --------------------------------------------------
 
 
 def _split_text(text: str, size: int, overlap: int):
@@ -196,9 +174,6 @@ def load_text(path: Path):
             }
         )
     return chunks
-
-
-# --- CSV / tabular data ------------------------------------------------------
 
 
 def load_csv(path: Path):
@@ -259,9 +234,7 @@ def load_csv(path: Path):
             f"Rows {batch_start}-{row_end} of "
             f"'{path.name}' (columns: {', '.join(header)}):\n{row_text}"
         )
-        # Embed a short description, not the raw numeric rows themselves
-        # (same rationale as the airfoil loader: raw numbers embed poorly
-        # and dilute semantic signal). Full rows are still stored in "text".
+        # Embed a description, not the rows: raw numbers embed poorly.
         embed_text = f"Data rows {batch_start}-{row_end} from '{path.name}', columns: {', '.join(header)}"
         chunks.append(
             {
