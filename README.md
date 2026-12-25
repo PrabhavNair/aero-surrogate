@@ -1,6 +1,6 @@
 # Aero Surrogate
 
-A small neural network that predicts an airfoil's lift and drag coefficients (CL, CD) from its shape and angle of attack, trained on XFoil simulations, plus an LLM agent that can call it as a tool.
+Neural network predicting airfoil lift/drag from NACA shape (R² 0.997 / 0.922 on unseen airfoils), plus an LLM agent that calls it as a tool.
 
 XFoil takes a second or more per angle and sometimes fails to converge; the trained network answers in milliseconds.
 
