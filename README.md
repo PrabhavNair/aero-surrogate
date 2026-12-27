@@ -27,6 +27,8 @@ Adam (lr 1e-3), batch size 32, 200 epochs, MSE loss, 15% validation split (by ro
 
 An LLM agent (Groq) with tools that include querying the surrogate model and searching a small airfoil knowledge base (ChromaDB, built from the `.dat` files in [`data/`](data/)). [`tunnel_serial.py`](tunnel_serial.py) talks to the [benchtop wind tunnel](https://github.com/PrabhavNair/benchtop-wind-tunnel)'s ESP32 over USB.
 
+The agent's calculator runs in a restricted Python sandbox: a fixed list of NumPy functions, no imports, no file access except reading the airfoil files, and a 5 s limit.
+
 ## Results
 
 Evaluated on **60 airfoil shapes the model never saw** (606 points), with [`evaluate.py`](neural-wind-tunnel/evaluate.py). Whole shapes are held out, and normalization stats come from the 340 training shapes only.
@@ -73,6 +75,23 @@ Same 60 unseen airfoils, from [`baselines.py`](neural-wind-tunnel/baselines.py).
 
 NeuralFoil is about 2× more accurate on lift and 30% more accurate on drag. That's the expected gap for a model trained on 3,984 rows from one Reynolds number; more data (more shapes, more Reynolds numbers) is the clearest way to close it.
 
+### Agent benchmark
+
+[`benchmark.py`](benchmark.py) asks the agent 30 questions whose answers are computed from the same code its tools use: surrogate predictions, airfoil geometry from the `.dat` files, knowledge-base lookups, tunnel records, and general questions that need no tool. Each is scored on whether the agent picked a suitable tool and whether the final answer contains the right value. Model: `openai/gpt-oss-20b` on Groq.
+
+| Category       | Questions | Tool choice | Correct answer |
+| -------------- | --------- | ----------- | -------------- |
+| Surrogate      | 11        | 11/11       | 11/11          |
+| Geometry       | 11        | 11/11       | 10/11          |
+| Knowledge base | 4         | 4/4         | 4/4            |
+| Tunnel records | 2         | 2/2         | 1/1            |
+| No tool needed | 2         | 2/2         | –              |
+| **Overall**    | **30**    | **30/30**   | **26/27**      |
+
+On the 21 numeric questions, the same model **without tools** got 5 right (24%), against 20 (95%) with them. Without tools it falls back on textbook values at the wrong Reynolds number (it guessed a NACA 2412's CD as 0.026 instead of 0.012) and misremembers geometry (Clark Y camber as 2% instead of 3.4%).
+
+The one miss: the model generated malformed JSON for a `run_calculation` call and Groq rejected the request. Median latency is 13 s on Groq's free tier. Results: [`benchmark_agent.json`](benchmark_agent.json), [`benchmark_no-tools.json`](benchmark_no-tools.json).
+
 ## Run it
 
 ```bash
@@ -94,6 +113,7 @@ cd ..
 copy .env.example .env   # then put your Groq API key in .env
 python ingest.py         # builds the ChromaDB knowledge base
 python chat.py           # start chatting with the agent
+python benchmark.py      # 30-question agent benchmark (slow on the free tier)
 ```
 
 ## Limitations
@@ -101,6 +121,7 @@ python chat.py           # start chatting with the agent
 - Only NACA 4-digit shapes, one Reynolds number (200,000), and angles from −6° to 14°. Anything outside that range is extrapolation.
 - XFoil is itself an approximation; near stall its results are less reliable.
 - The model predicts CL and CD only; CM is in the dataset but not used yet.
+- The benchmark is small (30 questions) and every answer key comes from this repo's own data, so it measures tool use and faithful reporting, not general aerodynamics knowledge.
 
 ## Next steps
 

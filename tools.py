@@ -552,7 +552,7 @@ def run_surrogate_model(
         "notes": notes,
         "source": (
             "Neural-network surrogate trained on XFoil data (Re=200,000). "
-            "Typical error vs XFoil on unseen shapes: CL +/-0.014, CD ~4.5%. "
+            "Mean absolute error vs XFoil on 60 unseen shapes: CL 0.019, CD 0.0015. "
             "This is a prediction, not a measurement or a stored result."
         ),
     }

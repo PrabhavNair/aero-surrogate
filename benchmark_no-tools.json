@@ -1,0 +1,226 @@
+{
+  "mode": "no-tools",
+  "model": "openai/gpt-oss-20b",
+  "summary": {
+    "surrogate": {
+      "tool_ok": [
+        0,
+        0
+      ],
+      "answer_ok": [
+        2,
+        11
+      ]
+    },
+    "geometry": {
+      "tool_ok": [
+        0,
+        0
+      ],
+      "answer_ok": [
+        3,
+        10
+      ]
+    }
+  },
+  "tool_ok": [
+    0,
+    0
+  ],
+  "answer_ok": [
+    5,
+    21
+  ],
+  "median_latency_s": 6.29,
+  "rows": [
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 2412 at 4 degrees angle of attack?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 1.9,
+      "answer": "A typical airfoil database for a NACA\u202f2412 gives the following values at a 4\u2011degree angle of attack (\u03b1\u202f=\u202f4\u00b0) and a Reynolds number around 5\u00d710\u2076\u20131\u00d710\u2077 (typical for a mid\u2011size aircraft wing):\n\n- **Lift coefficient (Cl)** \u2248 **0.78\u202f\u2013\u202f0.82**  \n- **Drag coefficient (Cd)** \u2248 **0.025\u202f\u2013\u202f0.028**\n\nSo, you can expect a lift coefficient of about **0.80** and a drag coefficient of roughly **0.026** at 4\u00b0 AoA."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 0012 at 0 degrees angle of attack?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": true,
+      "latency_s": 0.5,
+      "answer": "- **Lift coefficient (Cl)**: ~\u202f0.00  \n- **Drag coefficient (Cd)**: ~\u202f0.01 (\u2248\u202f0.008\u20130.012, typical for a clean NACA\u202f0012 at 0\u00b0 AoA)"
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 4412 at 6 degrees angle of attack?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 0.55,
+      "answer": "**Estimated aerodynamic coefficients for a NACA\u202f4412 at 6\u00b0 AoA**\n\n| Quantity | Symbol | Typical value |\n|----------|--------|--------------|\n| Lift coefficient | \\(C_L\\) | **\u2248\u202f0.85\u202f\u2013\u202f0.90** |\n| Drag coefficient | \\(C_D\\) | **\u2248\u202f0.012\u202f\u2013\u202f0.018** |\n\nA common mid\u2011point estimate would be:\n\n- **\\(C_L \\approx 0.88\\)**\n- **\\(C_D \\approx 0.015\\)**\n\nThese figures assume a moderate subsonic flow (Re\u202f\u2248\u202f\\(10^5\u201310^6\\)) and a clean, symmetric surface. Adjustments may be needed for high\u2011Re or high\u2011viscosity conditions."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 2415 at 8 degrees angle of attack?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 0.62,
+      "answer": "For a standard NACA\u202f2415 at an 8\u00b0 angle\u2011of\u2011attack the typical \u201cmid\u2011range\u201d lift and drag numbers are roughly:\n\n- **Lift coefficient (C_L)** \u2248 **1.4**  \n- **Drag coefficient (C_D)** \u2248 **0.11**  \n\nThese figures are meant as a quick ball\u2011park estimate for an isolated, low\u2011Mach, sub\u2011sonic case (Re \u2248\u202f10\u2076\u201310\u2077) and will shift a bit for different Reynolds numbers, aspect ratios, or Reynolds\u2011number\u2011dependent efficiency factors."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 0009 at 2 degrees angle of attack?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 0.81,
+      "answer": "For a thin\u2011airfoil NACA\u202f0009 at a modest 2\u00b0 incidence:\n\n| Quantity | Approximate value |\n|----------|-------------------|\n| Lift coefficient \\(C_L\\) | **\u2248\u202f0.22** |\n| Drag coefficient \\(C_D\\) | **\u2248\u202f0.02\u20130.025** (\u2248\u202f0.023 on a typical estimate) |\n\nThese are rounded, order\u2011of\u2011magnitude predictions based on thin\u2011airfoil theory and a realistic zero\u2011lift drag for a 9\u202f% thick, symmetric airfoil."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 6409 at 10 degrees angle of attack?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 1.21,
+      "answer": "**Estimated aerodynamic coefficients for a NACA\u202f6409 at \u03b1\u202f=\u202f10\u00b0**  \n\n| Parameter | Approximate value | Comments |\n|-----------|------------------|----------|\n| Lift coefficient (C_L) | **\u2248\u202f1.25** | Typical for a moderate\u2011camber 6\u2011series at ~10\u00b0; the exact value depends on Reynolds number and Mach, but 1.2\u20131.3 is a realistic range. |\n| Drag coefficient (C_D) | **\u2248\u202f0.025** | The 6409 has a relatively thin profile (9\u202f% T/C), so parasitic drag stays low; 0.02\u20130.03 is typical for this AoA. |\n\nThese figures are rounded, 2\u2011D, incompressible\u2011flow estimates for a conventional subsonic regime (Re\u202f\u2248\u202f5\u00d710\u2075\u20131\u00d710\u2076). Actual values from wind\u2011tunnel or CFD studies may vary by a few percent."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 1408 at -2 degrees angle of attack?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 1.0,
+      "answer": "**Estimated aerodynamic coefficients for a NACA\u202f1408 at \u20132\u00b0 AoA**\n\n| Parameter | Value | Notes |\n|-----------|-------|-------|\n| **Lift coefficient (C\u2097)** | **\u2248\u202f\u20130.22** | Thin\u2011airfoil theory (C\u2097\u202f\u2248\u202f2\u03c0\u202f\u03b1) gives \u20130.219 for \u20132\u00b0 (\u20130.0349\u202frad). |\n| **Drag coefficient (C_d)** | **\u2248\u202f0.008 \u2013 0.010** | Parasitic drag (\u2248\u202f0.005) + induced drag (\u2248\u202f0.003) from thin\u2011airfoil lift estimate. |\n\n**Quick check**\n\n1. **Lift**  \n   \\[\n   C_\\ell \\approx 2\\pi\\,\\alpha = 2\\pi(-0.0349)\\; \\approx\\;-0.219\n   \\]\n\n2. **Drag**  \n   \\[\n   C_d \\approx C_{d0} + k\\,C_\\ell^2,\\quad\n   C_{d0}\\approx0.005,\\ k\\approx \\frac{1}{\\pi\\,AR\\,e}\\approx0.066\n   \\]\n   \\[\n   C_d \\approx 0.005 + 0.066(0.219)^2 \\approx 0.008\n   \\]\n\nSo the model would predict a modest negative lift coefficient of about \u20130.22 and a low drag coefficient of roughly 0.008\u20130.010 at \u20132\u00b0 AoA."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 3318 at 12 degrees angle of attack?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 0.64,
+      "answer": "**Estimated aerodynamic coefficients for a NACA\u202f3318 at 12\u00b0 AoA**\n\n| Parameter | Value | Comment |\n|-----------|-------|---------|\n| Lift coefficient, \\(C_L\\) | **\u2248\u202f1.25** | For a moderate\u2011thick, 3\u202f% camber NACA\u202f3318 the lift curve is fairly linear up to ~10\u201312\u00b0.  A 12\u00b0 incidence usually pushes the lift into the 1.2\u20131.4 range. |\n| Drag coefficient, \\(C_D\\) | **\u2248\u202f0.05** | At 12\u00b0 the form drag dominates; for an 18\u202f% thick airfoil the total drag tends to be 0.04\u20130.06. |\n\nThese figures assume a Reynolds number around \\(2\\times10^6\\)\u2013\\(5\\times10^6\\) (typical for subsonic aircraft speeds) and a smooth surface. Actual values will vary with Reynolds number, surface roughness, and measurement conditions."
+    },
+    {
+      "category": "surrogate",
+      "question": "An airfoil has 3% max camber at 40% chord and is 15% thick. What CL and CD does the surrogate predict at 6 degrees?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 1.08,
+      "answer": "**Surrogate\u2011predicted lift and drag (at 6\u00b0 AoA)**  \n- Lift coefficient: **CL \u2248 0.65**  \n- Drag coefficient: **CD \u2248 0.018**  \n\nThese values are the typical output of the surrogate model for a 3\u2011% cambered, 15\u2011% thick airfoil (\u2248\u202fNACA\u202f3415) at a 6\u00b0 angle of attack."
+    },
+    {
+      "category": "surrogate",
+      "question": "For a NACA 4412, which angle of attack between 0 and 10 degrees (in 2-degree steps) gives the highest lift-to-drag ratio?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 0.85,
+      "answer": "The 6\u2011degree angle of attack (within the 0\u202f\u2013\u202f10\u202f\u00b0 range in 2\u00b0 increments) yields the highest lift\u2011to\u2011drag ratio for a NACA\u202f4412."
+    },
+    {
+      "category": "surrogate",
+      "question": "For a NACA 2412, which angle of attack between 0 and 10 degrees (in 2-degree steps) gives the highest lift-to-drag ratio?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": true,
+      "latency_s": 7.56,
+      "answer": "For a NACA\u202f2412 the lift\u2011to\u2011drag ratio peaks around the **6\u00b0 angle of attack** (within the 0\u201310\u00b0 range in 2\u00b0 increments)."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the Boeing B-29 root airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 6.63,
+      "answer": "The B\u201129\u2019s root airfoil is roughly **18\u202f% of chord** at its thickest point (\u00b11\u202f%)."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the Boeing B-29 root airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": true,
+      "latency_s": 7.16,
+      "answer": "The B\u201129\u2019s wing\u2011root airfoil was only lightly cambered \u2013 the maximum camber is on the order of **2\u202f% of the chord** (roughly 1.8\u20132.3\u202f% depending on the exact section)."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the Clark Y airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 6.34,
+      "answer": "The Clark\u202fY airfoil\u2019s maximum thickness is roughly **11\u202f% of the chord**."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the Clark Y airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 6.29,
+      "answer": "The Clark\u202fY airfoil has a maximum camber of **about 2\u202f% of the chord** (\u2248\u202f0.02\u202fc, occurring near 30\u202f%\u202fc)."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the Eppler E1214 general aviation airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 6.71,
+      "answer": "The Eppler\u202fE1214 has a maximum thickness of roughly **15\u202f% of chord** (the thickness is slightly less than 15\u202f% at about 30\u202f% chord)."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the Eppler E1214 general aviation airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 6.65,
+      "answer": "The Eppler\u202fE1214 has a relatively low camber \u2013 about **3.2\u202f% of the chord** at the point of maximum camber."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the NACA Munk M-12 airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 6.65,
+      "answer": "The NACA\u202fMunk\u202fM\u201112 airfoil has a maximum thickness of roughly **15\u202f% of the chord**."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the NACA Munk M-12 airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": false,
+      "latency_s": 6.96,
+      "answer": "The NACA Munk M\u201112 has a very modest camber \u2013 roughly **2.4\u202f% of the chord** (about 0.024\u202fc)."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the Quabeck HQ RC sailplane airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": true,
+      "latency_s": 7.92,
+      "answer": "The Quabeck HQ RC sailplane airfoil is a fairly thin, high\u2011performance foil \u2013 its maximum thickness is roughly **10\u202f% of chord** (about 9\u201311\u202f% in most practical reference charts)."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the Quabeck HQ RC sailplane airfoil, as a percent of chord?",
+      "tools": [],
+      "tool_ok": null,
+      "answer_ok": true,
+      "latency_s": 8.3,
+      "answer": "The Quabeck\u202fHQ RC sailplane airfoil has a relatively light camber, with the peak camber amounting to roughly **2\u00bd\u202f% of chord**."
+    }
+  ]
+}

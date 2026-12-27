@@ -1,0 +1,399 @@
+{
+  "mode": "agent",
+  "model": "openai/gpt-oss-20b",
+  "summary": {
+    "surrogate": {
+      "tool_ok": [
+        11,
+        11
+      ],
+      "answer_ok": [
+        11,
+        11
+      ]
+    },
+    "geometry": {
+      "tool_ok": [
+        11,
+        11
+      ],
+      "answer_ok": [
+        10,
+        11
+      ]
+    },
+    "knowledge": {
+      "tool_ok": [
+        4,
+        4
+      ],
+      "answer_ok": [
+        4,
+        4
+      ]
+    },
+    "tunnel": {
+      "tool_ok": [
+        2,
+        2
+      ],
+      "answer_ok": [
+        1,
+        1
+      ]
+    },
+    "no-tool": {
+      "tool_ok": [
+        2,
+        2
+      ],
+      "answer_ok": [
+        0,
+        0
+      ]
+    }
+  },
+  "tool_ok": [
+    30,
+    30
+  ],
+  "answer_ok": [
+    26,
+    27
+  ],
+  "median_latency_s": 12.985,
+  "rows": [
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 2412 at 4 degrees angle of attack?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 2.54,
+      "answer": "**Predicted performance (neural\u2011surrogate model)**  \n\n| Angle (\u00b0) | Lift\u202fC\\_L | Drag\u202fC\\_D | Lift/Drag |\n|-----------|-----------|-----------|-----------|\n| 4 | **0.7145** | **0.01166** | **\u224861.3** |\n\n*The values above are from the live neural\u2011network surrogate trained on XFoil data at Re\u202f\u2248\u202f200\u202f000. No warnings were returned, so the prediction is considered reliable for this geometry and angle.*"
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 0012 at 0 degrees angle of attack?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 19.89,
+      "answer": "**Neural\u2011network surrogate prediction (Re\u202f\u2248\u202f2\u202f\u00d7\u202f10\u2075)**  \n\n- **NACA\u202f0012 at 0\u00b0 AoA**  \n  - Lift coefficient (CL): **\u2248\u202f0.0152**  \n  - Drag coefficient (CD): **\u2248\u202f0.01005**  \n  - Lift\u2011to\u2011drag ratio: **\u2248\u202f1.5**  \n\nThese values come from the live surrogate model trained on XFoil data. No warnings were returned, so the prediction lies within the model\u2019s trained range."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 4412 at 6 degrees angle of attack?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 1.83,
+      "answer": "**Neural\u2011surrogate prediction (Re\u202f\u2248\u202f200\u202f000)**  \n\n| Parameter | Value |\n|-----------|-------|\n| **Angle of attack** | 6\u00b0 |\n| **Shape** | NACA\u202f4412 (m\u202f=\u202f0.04,\u202fp\u202f=\u202f0.40,\u202ft\u202f=\u202f0.12) |\n| **Lift coefficient,\u202fCL** | **1.113** |\n| **Drag coefficient,\u202fCD** | **0.0149** |\n| **Lift\u2011to\u2011drag ratio,\u202fL/D** | **\u2248\u202f74.7** |\n\n*No warnings were returned from the surrogate model.*  \n\nThis is a *prediction* from the neural\u2011network surrogate trained on XFoil results, not an experimental measurement.  If you would like a real tunnel test or a comparison with measured data, let me know."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 2415 at 8 degrees angle of attack?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 4.73,
+      "answer": "**Neural\u2011network surrogate prediction for a NACA\u202f2415 at 8\u00b0 AoA**\n\n| Parameter | Value |\n|-----------|-------|\n| Lift coefficient (CL) | **1.06** |\n| Drag coefficient (CD) | **0.018** |\n| Lift\u2011to\u2011drag ratio | \u2248\u202f59.6 |\n\n**Details**\n\n* The prediction comes from the live surrogate model (trained on XFoil data at Re\u202f=\u202f200\u202fk).  \n* No warnings were returned, so the result is considered reliable for this shape and angle.  \n* The source: \u201cNeural\u2011network surrogate trained on XFoil data (Re=200,000).\u201d\n\nLet me know if you\u2019d like additional angles or a different Reynolds number!"
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 0009 at 2 degrees angle of attack?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 0.64,
+      "answer": "**Neural\u2011network surrogate prediction**  \n*Shape:* NACA\u202f0009 (max camber\u202f0\u202f%, max thickness\u202f9\u202f%)  \n*Angle of attack:*\u202f2\u202f\u00b0  \n\n| Parameter | Value |\n|-----------|-------|\n| Lift coeff. (CL) | **0.2929** |\n| Drag coeff. (CD) | **0.0100** |\n| Lift\u2011to\u2011drag ratio | \u2248\u202f29.3 |\n\nNo warnings were returned; the prediction lies within the surrogate model\u2019s training domain (Re\u202f=\u202f200\u202f000). This is a computed estimate from the neural\u2011network model trained on XFoil data, not a physical measurement."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 6409 at 10 degrees angle of attack?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 3.93,
+      "answer": "**Surrogate\u2011model prediction (Neural\u2011net trained on XFoil, Re\u202f\u2248\u202f200\u202f000)**  \n\n| Angle of attack | CL | CD | L/D |\n|-----------------|----|----|-----|\n| 10\u00b0 | **1.4569** | **0.03461** | 42.1 |\n\n- The numbers above come directly from the live neural\u2011network surrogate (`run_surrogate_model`).  \n- No warnings were returned, so the shape/angle is within the model\u2019s training domain.  \n- This is a *prediction*\u2014not a physical measurement. The model\u2019s reported MAE on unseen shapes is \u22480.02 for CL and \u22480.0015 for CD, so the values are expected to be fairly accurate."
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 1408 at -2 degrees angle of attack?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 14.98,
+      "answer": "**Neural\u2011surrogate prediction for a NACA\u202f1408 at \u20132\u202f\u00b0 AoA**\n\n| Quantity | Value |\n|----------|-------|\n| **CL** (lift coefficient) | **\u20110.188** |\n| **CD** (drag coefficient) | **0.0095** |\n| **L/D** | **\u201119.8** |\n\n*These figures come from the live neural\u2011network surrogate model (trained on XFoil data at Re\u202f=\u202f200\u202f000). No warnings were issued, so the prediction is within the model\u2019s trained domain.*"
+    },
+    {
+      "category": "surrogate",
+      "question": "What lift and drag coefficients does the model predict for a NACA 3318 at 12 degrees angle of attack?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 0.97,
+      "answer": "**Surrogate\u2011model prediction (Re\u202f\u2248\u202f2\u202f\u00d7\u202f10\u2075)**  \n\n- **Angle of attack:** 12\u00b0  \n- **NACA\u202f3318 (m\u202f=\u202f0.03,\u202fp\u202f=\u202f0.30,\u202ft\u202f=\u202f0.18)**  \n\n| Quantity | Value |\n|----------|-------|\n| **CL** (lift coefficient) | **1.39** |\n| **CD** (drag coefficient) | **0.0287** |\n| **CL/CD** | 48.5 |\n\nThe values come directly from the neural\u2011network surrogate trained on XFoil data for 4\u2011digit NACA airfoils. No warnings were issued, so the prediction lies within the model\u2019s valid range."
+    },
+    {
+      "category": "surrogate",
+      "question": "An airfoil has 3% max camber at 40% chord and is 15% thick. What CL and CD does the surrogate predict at 6 degrees?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 13.04,
+      "answer": "**Surrogate\u2011model prediction (Neural\u2011net, XFoil\u2011based, Re\u202f\u2248\u202f200\u202f000)**  \n\n- **Shape:** 3\u202f% camber at 40\u202f% chord, 15\u202f% thickness (m\u202f=\u202f0.03,\u202fp\u202f=\u202f0.40,\u202ft\u202f=\u202f0.15)  \n- **Angle of attack:**\u202f+6\u00b0  \n- **CL:**\u202f1.0235  \n- **CD:**\u202f0.01545  \n- **L/D:**\u202f\u2248\u202f66.2  \n\n*These figures come directly from the live neural\u2011surrogate model. No physical test was run, and the tunnel currently records only mist flow\u2011visualisation, so no measured CL/CD values exist for comparison.*"
+    },
+    {
+      "category": "surrogate",
+      "question": "For a NACA 4412, which angle of attack between 0 and 10 degrees (in 2-degree steps) gives the highest lift-to-drag ratio?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 12.98,
+      "answer": "For a NACA\u202f4412 at a Reynolds number of 200\u202f000 (the range the surrogate model was trained on), the neural\u2011network predictions are:\n\n| \u03b1 (deg) | CL | CD | L/D |\n|--------|----|----|-----|\n| 0      |\u202f0.491 |\u202f0.01048 |\u202f46.8 |\n| 2      |\u202f0.706 |\u202f0.01122 |\u202f62.9 |\n| 4      |\u202f0.915 |\u202f0.01284 |\u202f71.3 |\n| 6      |\u202f1.113 |\u202f0.01490 | **74.7** |\n| 8      |\u202f1.277 |\u202f0.01743 |\u202f73.2 |\n|10      |\u202f1.335 |\u202f0.02530 |\u202f52.8 |\n\nThe maximum lift\u2011to\u2011drag ratio (\u2248\u202f74.7) occurs at **\u03b1\u202f=\u202f6\u202f\u00b0**. This result is from the surrogate model; no experimental data have yet been recorded for this angle."
+    },
+    {
+      "category": "surrogate",
+      "question": "For a NACA 2412, which angle of attack between 0 and 10 degrees (in 2-degree steps) gives the highest lift-to-drag ratio?",
+      "tools": [
+        "run_surrogate_model"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 13.19,
+      "answer": "The neural\u2011network surrogate model predicts the following lift\u2011to\u2011drag ratios (Re\u202f=\u202f200\u202f000) for a NACA\u202f2412 over the requested 0\u201110\u00b0 range in 2\u00b0 increments:\n\n| AoA (\u00b0) | CL | CD | L/D |\n|--------|-----|-----|-----|\n| 0  | 0.253 | 0.00994 | 25.5 |\n| 2  | 0.546 | 0.01035 | 52.8 |\n| 4  | 0.714 | 0.01166 | 61.3 |\n| **6** | 0.855 | 0.01369 | **62.4** |\n| 8  | 1.042 | 0.01825 | 57.1 |\n| 10 | 1.164 | 0.02509 | 46.4 |\n\n**Highest L/D:** **6\u202f\u00b0 AoA** (\u2248\u202f62.4).  \n\n*Source: `run_surrogate_model` prediction for NACA\u202f2412 at the specified angles.*"
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the Boeing B-29 root airfoil, as a percent of chord?",
+      "tools": [
+        "search_documents"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 16.06,
+      "answer": "The Boeing\u202fB\u201129 root airfoil has a maximum thickness of **22\u202f% of the chord** (occurring at about 30\u202f% chord).  \nThis value is taken from the file *Boeing\u202fB\u201129 root airfoil.dat* in the local knowledge base."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the Boeing B-29 root airfoil, as a percent of chord?",
+      "tools": [
+        "search_documents"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 12.99,
+      "answer": "**Maximum camber of the Boeing\u202fB\u201129 root airfoil**\n\n- **Maximum camber:** **+1.7\u202f% of chord**  \n- **Location:** at 40\u202f% of the chord\n\nThis value comes from the coordinate file **`Boeing B-29 root airfoil.dat`** (see the excerpt in the search results: *\u201cMax camber +1.7% chord at 40% chord.\u201d*)."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the Clark Y airfoil, as a percent of chord?",
+      "tools": [
+        "search_documents"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 0.75,
+      "answer": "The Clark\u202fY airfoil has a maximum thickness of **11.7\u202f% of chord** (occurring at about\u202f28\u202f% of chord).  \nThis comes directly from the metadata in the `Clark Y airfoil.dat` file."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the Clark Y airfoil, as a percent of chord?",
+      "tools": [
+        "search_documents"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 0.65,
+      "answer": "The Clark\u202fY airfoil has a maximum camber of **3.4\u202f% of chord** (the maximum camber occurs at about\u202f42\u202f% chord).  \n\n*Source: \u201cClark Y airfoil.dat\u201d \u2013 the file\u2019s header lists \u201cMax camber +3.4\u202f% chord at 42\u202f% chord.\u201d*"
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the Eppler E1214 general aviation airfoil, as a percent of chord?",
+      "tools": [
+        "search_documents",
+        "read_file"
+      ],
+      "tool_ok": true,
+      "answer_ok": false,
+      "latency_s": 47.9,
+      "answer": "[Agent error after 2 tool call(s): BadRequestError: Error code: 400 - {'error': {'message': 'Failed to parse tool call arguments as JSON', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"run_calculation\", \"arguments\": {\"code\":\"import numpy as np\\\\nupper, lower = get_airfoil(\\'Eppler E1214 general aviation airfoil.dat\\')\\\\n# Interpolate to common x grid\\\\nx_common = np.linspace(0,1,2001)\\\\nupper_y = np.interp(x_common, upper[:,0], upper[:,1])\\\\nlower_y = np.interp(x_common, lower[:,0], lower[:,1])\\\\nthickness = upper_y - lower_y\\\\nmax_thickness = np.max(thickness)\\\\nmax_loc = x_common[np.argmax(thickness)]\\\\nresult = f\\\\\"Max thickness = {max_thickness*100:.2f}% of chord at x={max_loc:.3f}\\\\\"\\\\n\"\"}'}}] Unable to get a final answer from the model - see the tool call results above for what was gathered before this failure."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the Eppler E1214 general aviation airfoil, as a percent of chord?",
+      "tools": [
+        "search_documents"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 34.15,
+      "answer": "The Eppler\u202fE1214 has a maximum camber of **\u2248\u202f2.1\u202f% of chord** (located at about 31\u202f% of chord).  \n\n*Source: \u201cEppler E1214 general aviation airfoil.dat\u201d \u2013 the file\u2019s header notes \u201cMax camber +2.1% chord at 31% chord.\u201d*"
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the NACA Munk M-12 airfoil, as a percent of chord?",
+      "tools": [
+        "list_available_files",
+        "read_file",
+        "run_calculation"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 23.42,
+      "answer": "The NACA\u202fM\u201112 (Munk) airfoil reaches a maximum thickness of **about 11.9\u202f% of chord**.\n\n- This value was obtained by reading the coordinate file *\u201cNACA Munk M-12 airfoil.dat\u201d*, interpolating the upper and lower surfaces to a common 1000\u2011point grid, and computing the difference between the two surfaces. The largest difference was ~0.1193 chord, which converts to \u2248\u202f11.93\u202f% when expressed as a percentage of chord.\n\nThus, the maximum thickness of the NACA\u202fM\u201112 airfoil is roughly 11.9\u202f% of chord."
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the NACA Munk M-12 airfoil, as a percent of chord?",
+      "tools": [
+        "search_documents"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 36.06,
+      "answer": "The **NACA\u202fMunk\u202fM\u201112** airfoil has a maximum camber of **+2.0\u202f% of chord** (occurring at 30\u202f% chord).  \nThis value comes directly from the coordinate file:\n\n- **File:** `NACA Munk M-12 airfoil.dat`  \n- **Source snippet:** \u201cMax camber +2.0% chord at 30% chord.\u201d"
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum thickness of the Quabeck HQ RC sailplane airfoil, as a percent of chord?",
+      "tools": [
+        "list_available_files",
+        "run_calculation",
+        "run_calculation"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 22.6,
+      "answer": "The Quabeck HQ RC sailplane airfoil has a maximum thickness of **approximately\u202f9.97\u202f% of the chord**.\n\n*Result was calculated by reading the file *\u201cQuabeck HQ RC sailplane airfoil.dat\u201d* and interpolating the upper and lower surfaces onto a common chord\u2011wise grid, then taking the peak difference.*"
+    },
+    {
+      "category": "geometry",
+      "question": "What is the maximum camber of the Quabeck HQ RC sailplane airfoil, as a percent of chord?",
+      "tools": [
+        "search_documents",
+        "read_file"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 60.73,
+      "answer": "The Quabeck\u202fHQ RC sailplane airfoil has a maximum camber of **+2\u202f% of chord** (occurring at 48\u202f% of chord).  \nThis comes from the coordinate file \u201cQuabeck HQ RC sailplane airfoil.dat,\u201d which lists \u201cMax camber +2.0% chord at 48% chord.\u201d"
+    },
+    {
+      "category": "geometry",
+      "question": "Which airfoil in the knowledge base is the thickest?",
+      "tools": [
+        "list_available_files",
+        "run_calculation"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 19.45,
+      "answer": "The thickest airfoil in the data set is the **Boeing\u202fB\u201129 root airfoil**.  \n\n- **Maximum thickness fraction:** ~\u202f0.220 (22\u202f% of chord)  \n- **Other airfoils in the set:**  \n\n| File | Max thickness fraction |\n|------|------------------------|\n| Boeing\u202fB\u201129 root airfoil.dat | 0.2198 |\n| Clark\u202fY airfoil.dat | 0.1171 |\n| Eppler\u202fE1214 general aviation airfoil.dat | 0.1982 |\n| NACA\u202fMunk\u202fM\u201112 airfoil.dat | 0.1193 |\n| Quabeck\u202fHQ\u202fRC sailplane airfoil.dat | 0.0997 |\n\nSo the B\u201129 root airfoil has the greatest thickness among the available shapes."
+    },
+    {
+      "category": "knowledge",
+      "question": "How many airfoil coordinate files are in the knowledge base?",
+      "tools": [
+        "list_available_files"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 3.54,
+      "answer": "There are **5** airfoil coordinate files in the knowledge base."
+    },
+    {
+      "category": "knowledge",
+      "question": "Which airfoil in the data is designed for RC sailplanes?",
+      "tools": [
+        "search_documents",
+        "search_documents"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 76.98,
+      "answer": "The data set contains an airfoil that is specifically labeled for RC sailplanes:\n\n| File | Title | Notes |\n|------|-------|-------|\n| `Quabeck HQ RC sailplane airfoil.dat` | *HQ 2.0/10 AIRFOIL* | The file description states \u201cQuabeck HQ RC sailplane airfoil (HQ\u202f2.0/10 AIRFOIL) airfoil coordinate data.\u201d  This is the only airfoil in the current collection explicitly marked as being intended for RC sailplane use. |\n\nSo, the **Quabeck HQ RC sailplane airfoil** is the one designed for RC sailplanes."
+    },
+    {
+      "category": "knowledge",
+      "question": "Which airfoil in the knowledge base is meant for general aviation?",
+      "tools": [
+        "list_available_files"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 3.79,
+      "answer": "The knowledge base contains the **Eppler\u202fE1214** airfoil, which is specifically identified as a *general\u2011aviation* airfoil. This is clear from the filename:\n\n- **Eppler E1214 general aviation airfoil.dat** (size 1413\u202fbytes)\u3010assistant to=list_available_files<|channel|>commentary <|constrain|>1\u3011"
+    },
+    {
+      "category": "knowledge",
+      "question": "Is there an airfoil from a World War II bomber in the data? Which one?",
+      "tools": [
+        "search_documents"
+      ],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 0.94,
+      "answer": "Yes \u2013 the data set includes an airfoil taken from a World\u202fWar\u202fII bomber.\n\n* **File:** `Boeing B-29 root airfoil.dat`  \n  *This file contains the root\u2011section airfoil geometry used on the Boeing\u202fB\u201129 Superfortress, the large four\u2011engine bomber that flew in the Pacific and European theaters during WWII.*  \n\nNo other files in the current collection are identified as being from WWII bomber aircraft."
+    },
+    {
+      "category": "tunnel",
+      "question": "Show me the wind tunnel runs we've done so far.",
+      "tools": [
+        "read_tunnel_runs"
+      ],
+      "tool_ok": true,
+      "answer_ok": null,
+      "latency_s": 1.61,
+      "answer": "There are no recorded wind\u2011tunnel runs in the system yet.  \n\nThe log file `logs/tunnel_runs.jsonl` is empty, so `read_tunnel_runs` returned zero entries. If you\u2019d like to start a test, you can run a new physical test using the `run_tunnel_test` tool, and the record will be stored for future reference."
+    },
+    {
+      "category": "tunnel",
+      "question": "Has the physical tunnel measured CL or CD yet?",
+      "tools": [],
+      "tool_ok": true,
+      "answer_ok": true,
+      "latency_s": 0.58,
+      "answer": "No.\u202fThe benchtop wind\u2011tunnel only records mist\u2011flow visualisation at the moment \u2013 it doesn\u2019t have a force\u2011balance or pitot\u2011tube to capture lift (CL) or drag (CD).  Thus CL/CD data from actual tunnel runs are not yet available."
+    },
+    {
+      "category": "no-tool",
+      "question": "What does the lift coefficient CL measure, in one sentence?",
+      "tools": [],
+      "tool_ok": true,
+      "answer_ok": null,
+      "latency_s": 13.46,
+      "answer": "CL is the dimensionless lift coefficient, representing the lift force per unit area of the wing (or airfoil) divided by the dynamic pressure, i.e. the lift force normalized by the reference area and flow speed."
+    },
+    {
+      "category": "no-tool",
+      "question": "Why does drag usually rise sharply after stall?",
+      "tools": [],
+      "tool_ok": true,
+      "answer_ok": null,
+      "latency_s": 0.6,
+      "answer": "Drag typically rises sharply after a stall because the aerodynamic flow over the airfoil changes from attached to strongly separated.  \n\n1. **Loss of attached flow** \u2013 As the angle of attack approaches the stall limit, the boundary\u2011layer can no longer stay attached over the upper surface. The flow detaches near the leading edge (or just behind the leading edge), creating a large low\u2011pressure zone.\n\n2. **Formation of a turbulent wake** \u2013 The separated flow forms a broad, turbulent wake behind the airfoil. The wake is a region of high kinetic\u2011energy loss and a large pressure differential between the upper and lower surfaces, which turns into *pressure drag* (often called \u201cform drag\u201d).\n\n3. **Increase in pressure drag** \u2013 Before stall, most of the drag is viscous (skin\u2011friction drag). After stall, the pressure distribution becomes highly asymmetrical; the pressure on the upper surface drops dramatically while the lower surface pressure rises. This asymmetry adds a large pressure\u2011drag component that dominates the total drag.\n\n4. **Loss of lift** \u2013 Because the flow has separated, the lift coefficient collapses. To maintain the same lift (e.g., at a given flight condition), the aircraft must increase the angle of attack or speed, which further increases the separated region and drag.\n\n5. **Vortex shedding and unsteady forces** \u2013 The separated flow can generate large, unsteady vortices that intermittently re\u2011attach and detach, adding to the dynamic pressure fluctuations and drag.\n\nIn short, after stall the flow is no longer streamlined; the airfoil presents a blunt, bluff\u2011body\u2013like shape to the oncoming flow, and the associated pressure drag dominates, causing the sharp rise in total drag."
+    }
+  ]
+}
