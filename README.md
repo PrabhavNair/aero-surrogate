@@ -2,7 +2,7 @@
 
 Neural network predicting airfoil lift/drag from NACA shape (R² 0.997 / 0.922 on unseen airfoils), plus an LLM agent that calls it as a tool.
 
-XFoil takes a second or more per angle and sometimes fails to converge; the trained network answers in milliseconds.
+An XFoil run takes about 70 ms and sometimes fails to converge (the 4,400-run dataset takes about 5 minutes to build). The trained network answers in 0.14 ms, about 500× faster.
 
 ## How it works
 
@@ -42,6 +42,25 @@ CL is learned almost perfectly. CD is harder: its values are small and change sh
 
 Why a separate evaluation: `train.py`'s validation split is by row, so the same airfoil shows up in training and validation at different angles. That makes the validation loss look better than it should. `evaluate.py` fixes that by holding out entire shapes.
 
+### Baselines
+
+Same 60 unseen airfoils, from [`baselines.py`](neural-wind-tunnel/baselines.py). Anything tuned (early stopping, XGBoost depth and tree count, k for nearest neighbors) was tuned on a validation split of the training shapes, never on the test set.
+
+| Model                          | CL MAE     | CL R²     | CD MAE      | CD R²     |
+| ------------------------------ | ---------- | --------- | ----------- | --------- |
+| MLP (current, 200 epochs)      | 0.0188     | 0.997     | 0.00153     | 0.922     |
+| MLP + early stopping           | 0.0178     | 0.997     | 0.00131     | 0.930     |
+| **5-seed MLP ensemble**        | **0.0136** | **0.998** | **0.00108** | **0.931** |
+| XGBoost (tuned)                | 0.0168     | 0.997     | 0.00140     | 0.914     |
+| Nearest-neighbor interpolation | 0.0399     | 0.991     | 0.00245     | 0.792     |
+
+- A single MLP is slightly worse than a tuned XGBoost; trees are strong on four tabular inputs.
+- Early stopping helps most on drag (CD MAE down 14%). Validation loss bottomed out around epoch 136.
+- Averaging five early-stopped networks gives the best result: **19% lower CL MAE and 23% lower CD MAE than XGBoost**, and about 28% lower than the current single model on both.
+- XGBoost's search topped out at 3,000 trees, but going from 800 to 3,000 trees barely moved its error, so a larger search is unlikely to close the gap.
+
+`predict.py` and the agent still use the single saved model; the ensemble is evaluation-only for now.
+
 ## Run it
 
 ```bash
@@ -54,6 +73,7 @@ cd neural-wind-tunnel
 python train.py          # trains on dataset_train.csv (XFoil not needed)
 python predict.py        # example predictions
 python evaluate.py       # accuracy on held-out airfoils
+python baselines.py      # vs early stopping, an ensemble, XGBoost, nearest neighbors (~10 min)
 python build_dataset.py  # optional: regenerate the dataset (needs XFoil, ~5 min)
 cd ..
 
