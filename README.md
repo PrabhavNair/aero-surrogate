@@ -61,6 +61,18 @@ Same 60 unseen airfoils, from [`baselines.py`](neural-wind-tunnel/baselines.py).
 
 `predict.py` and the agent still use the single saved model; the ensemble is evaluation-only for now.
 
+### vs. NeuralFoil
+
+[NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) is a published airfoil network from MIT (part of AeroSandbox), trained on far more XFoil data. [`neuralfoil_compare.py`](neural-wind-tunnel/neuralfoil_compare.py) runs it on the same 60 test airfoils at the same settings (Re 200k, n_crit 9), with no retraining.
+
+| Model                   | CL MAE | CL R² | CD MAE  | CD R² |
+| ----------------------- | ------ | ----- | ------- | ----- |
+| NeuralFoil (xlarge)     | 0.0070 | 0.999 | 0.00075 | 0.952 |
+| NeuralFoil (large)      | 0.0080 | 0.999 | 0.00072 | 0.953 |
+| 5-seed MLP ensemble     | 0.0136 | 0.998 | 0.00108 | 0.931 |
+
+NeuralFoil is about 2× more accurate on lift and 30% more accurate on drag. That's the expected gap for a model trained on 3,984 rows from one Reynolds number; more data (more shapes, more Reynolds numbers) is the clearest way to close it.
+
 ## Run it
 
 ```bash
@@ -74,6 +86,7 @@ python train.py          # trains on dataset_train.csv (XFoil not needed)
 python predict.py        # example predictions
 python evaluate.py       # accuracy on held-out airfoils
 python baselines.py      # vs early stopping, an ensemble, XGBoost, nearest neighbors (~10 min)
+python neuralfoil_compare.py  # vs NeuralFoil on the same test airfoils
 python build_dataset.py  # optional: regenerate the dataset (needs XFoil, ~5 min)
 cd ..
 

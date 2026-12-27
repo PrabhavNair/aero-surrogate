@@ -1,0 +1,36 @@
+{
+  "results": {
+    "NeuralFoil (large)": {
+      "cl": {
+        "mae": 0.008021122519266604,
+        "r2": 0.9985657770812726
+      },
+      "cd": {
+        "mae": 0.0007164887660558963,
+        "r2": 0.9531014405676985
+      }
+    },
+    "NeuralFoil (xlarge)": {
+      "cl": {
+        "mae": 0.006984093041651029,
+        "r2": 0.998678516415452
+      },
+      "cd": {
+        "mae": 0.0007466639011508235,
+        "r2": 0.9524343795481077
+      }
+    }
+  },
+  "timing": {
+    "NeuralFoil (large)": {
+      "ms_per_prediction": 0.6537528050811378,
+      "mean_confidence": 0.938892863265467
+    },
+    "NeuralFoil (xlarge)": {
+      "ms_per_prediction": 6.149124587338922,
+      "mean_confidence": 0.9356363830029129
+    }
+  },
+  "test_shapes": 60,
+  "test_rows": 606
+}
