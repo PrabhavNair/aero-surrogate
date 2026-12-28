@@ -1,0 +1,9 @@
+{
+  "batch_n": 100000,
+  "batch_s": 0.022082600044086576,
+  "single_call_ms": 0.26319539989344776,
+  "xfoil_runs": 30,
+  "xfoil_median_s": 0.3357014999492094,
+  "xfoil_failed": 4,
+  "xfoil_100k_hours_est": 9.325041665255817
+}
